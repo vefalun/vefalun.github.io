@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <title>蔡家伦 (Jialun Cai) - 个人主页</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="蔡家伦的学术主页。研究方向：Agent 架构设计、大模型应用、3D 人体姿态估计。">
+  <meta property="og:title" content="蔡家伦 (Jialun Cai)">
+  <meta property="og:description" content="研究方向：Agent 架构设计、大模型应用、3D 人体姿态估计。">
+  <meta property="og:url" content="https://vefalun.github.io/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans SC', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      color: #333;
+      background: #fff;
+    }
+    a { color: #2563eb; text-decoration: none; transition: color 0.2s; }
+    a:hover { color: #1d4ed8; }
+    h1, h2, h3 { font-weight: 600; color: #1a1a2e; }
+
+    /* ========== Language Toggle ========== */
+    .lang-toggle {
+      position: fixed; top: 16px; right: 24px; z-index: 200;
+      display: flex; gap: 0;
+      border: 1px solid #d1d5db; border-radius: 6px; overflow: hidden;
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .lang-btn {
+      padding: 5px 14px; font-size: 13px; font-weight: 500;
+      border: none; background: transparent; cursor: pointer;
+      color: #888; transition: all 0.2s;
+    }
+    .lang-btn.active { background: #2563eb; color: #fff; }
+    .lang-btn:not(.active):hover { background: #f3f4f6; color: #333; }
+
+    /* ========== Layout ========== */
+    .container {
+      max-width: 1100px; margin: 0 auto; padding: 40px 24px;
+      display: flex; gap: 48px;
+    }
+
+    /* ========== Sidebar ========== */
+    .sidebar {
+      width: 240px; flex-shrink: 0;
+      position: sticky; top: 40px; align-self: flex-start;
+    }
+    .profile-photo {
+      width: 200px; height: 200px; border-radius: 50%;
+      object-fit: cover; object-position: 60% center;
+      display: block; margin: 0 auto 16px;
+      border: 3px solid #e5e7eb;
+    }
+    .profile-name {
+      text-align: center; font-size: 20px; font-weight: 700;
+      color: #1a1a2e; margin-bottom: 8px;
+    }
+    .profile-bio {
+      text-align: center; font-size: 13px; color: #666;
+      margin-bottom: 16px; line-height: 1.5;
+    }
+    .profile-links { list-style: none; }
+    .profile-links li {
+      padding: 5px 0; font-size: 14px; color: #555;
+    }
+    .profile-links li i { width: 20px; text-align: center; margin-right: 6px; color: #888; }
+    .profile-links li a { color: #555; }
+    .profile-links li a:hover { color: #2563eb; }
+
+    /* ========== Main Content ========== */
+    .main { flex: 1; min-width: 0; }
+    .section { margin-bottom: 40px; }
+    .section-title {
+      font-size: 24px; font-weight: 700; margin-bottom: 16px;
+      padding-bottom: 8px; border-bottom: 2px solid #e5e7eb;
+    }
+    .section-title .emoji { margin-right: 8px; }
+
+    /* ========== About ========== */
+    .about p { margin-bottom: 12px; }
+
+    /* ========== Publications ========== */
+    .paper-box {
+      display: flex; gap: 20px; margin-bottom: 28px;
+      padding: 16px; border-radius: 8px;
+      transition: background 0.2s;
+    }
+    .paper-box:hover { background: #f8fafc; }
+    .paper-img-wrap {
+      width: 220px; flex-shrink: 0; position: relative;
+    }
+    .paper-img {
+      width: 100%; border-radius: 6px;
+      border: 1px solid #e5e7eb;
+    }
+    .paper-badge {
+      position: absolute; top: 8px; left: 8px;
+      background: #2563eb; color: #fff;
+      font-size: 11px; font-weight: 600;
+      padding: 2px 8px; border-radius: 4px;
+    }
+    .paper-text { flex: 1; }
+    .paper-title { font-size: 15px; font-weight: 600; color: #1a1a2e; margin-bottom: 6px; line-height: 1.4; }
+    .paper-authors { font-size: 13px; color: #555; margin-bottom: 4px; }
+    .paper-authors .me { text-decoration: underline; font-weight: 600; }
+    .paper-venue { font-size: 13px; color: #888; font-style: italic; margin-bottom: 8px; }
+    .paper-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .paper-links a {
+      font-size: 12px; font-weight: 600; color: #2563eb;
+      padding: 3px 10px; border: 1px solid #2563eb;
+      border-radius: 4px; transition: all 0.2s;
+    }
+    .paper-links a:hover { background: #2563eb; color: #fff; }
+
+    /* ========== Awards ========== */
+    .awards-list { list-style: none; }
+    .awards-list li { padding: 6px 0; font-size: 14px; display: flex; gap: 12px; }
+    .award-date { color: #888; font-style: italic; white-space: nowrap; min-width: 70px; }
+
+    /* ========== Footer ========== */
+    .footer {
+      text-align: center; padding: 24px; font-size: 12px; color: #aaa;
+      border-top: 1px solid #e5e7eb; margin-top: 40px;
+    }
+
+    /* ========== Responsive ========== */
+    @media (max-width: 768px) {
+      .container { flex-direction: column; gap: 24px; }
+      .sidebar { width: 100%; position: static; }
+      .profile-photo { width: 150px; height: 150px; }
+      .paper-box { flex-direction: column; }
+      .paper-img-wrap { width: 100%; max-width: 300px; }
+      .lang-toggle { top: 12px; right: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Language Toggle -->
+<div class="lang-toggle">
+  <button class="lang-btn active" onclick="switchLang('zh')">中文</button>
+  <button class="lang-btn" onclick="switchLang('en')">EN</button>
+</div>
+
+<div class="container">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <img src="images/profile.jpg" alt="蔡家伦" class="profile-photo">
+    <div class="profile-name" data-zh="蔡家伦 (Jialun Cai)" data-en="Jialun Cai (蔡家伦)">蔡家伦 (Jialun Cai)</div>
+    <div class="profile-bio" data-zh="蚂蚁集团 算法工程师<br>Agent 架构 &amp; 3D 视觉" data-en="Algorithm Engineer @ Ant Group<br>Agent Architecture &amp; 3D Vision">蚂蚁集团 算法工程师<br>Agent 架构 &amp; 3D 视觉</div>
+    <ul class="profile-links">
+      <li><i class="fas fa-envelope"></i> <a href="mailto:vefalun@gmail.com">vefalun@gmail.com</a></li>
+      <li><i class="fab fa-github"></i> <a href="https://github.com/vefalun" target="_blank">GitHub</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main">
+
+    <!-- About Me -->
+    <section class="section about" id="about-me">
+      <p data-zh="2024 年获得北京大学计算机科学与技术专业硕士学位，目前就职于蚂蚁集团，担任高级算法工程师。" data-en="I received my Master's degree in Computer Science and Technology from Peking University in 2024. I am currently working as a Senior Algorithm Engineer at Ant Group.">
+        2024 年获得北京大学计算机科学与技术专业硕士学位，目前就职于蚂蚁集团，担任高级算法工程师。
+      </p>
+      <p data-zh="研究方向包括 <strong>Agent 架构设计</strong>、<strong>大语言模型应用</strong> 和 <strong>3D 人体姿态估计</strong>。" data-en="My research interests include <strong>Agent Architecture Design</strong>, <strong>Large Language Model Applications</strong>, and <strong>3D Human Pose Estimation</strong>.">
+        研究方向包括 <strong>Agent 架构设计</strong>、<strong>大语言模型应用</strong> 和 <strong>3D 人体姿态估计</strong>。
+      </p>
+    </section>
+
+    <!-- Publications -->
+    <section class="section" id="publications">
+      <h1 class="section-title" data-zh="📝 发表论文" data-en="📝 Publications"><span class="emoji"></span>📝 发表论文</h1>
+
+      <!-- Paper 1: NanoHTNet -->
+      <div class="paper-box">
+        <div class="paper-img-wrap">
+          <div class="paper-badge">TIP 2025</div>
+          <img src="images/paper1.png" alt="NanoHTNet" class="paper-img">
+        </div>
+        <div class="paper-text">
+          <div class="paper-title">NanoHTNet: Nano Human Topology Network for Efficient 3D Human Pose Estimation</div>
+          <div class="paper-authors"><span class="me">Jialun Cai</span>, Mengyuan Liu, Hong Liu, Shuheng Zhou, Wenhao Li</div>
+          <div class="paper-venue">IEEE Transactions on Image Processing (TIP), 2025</div>
+          <div class="paper-links">
+            <a href="https://arxiv.org/abs/2501.15763" target="_blank">arXiv</a>
+            <a href="https://doi.org/10.1109/TIP.2025.3608662" target="_blank">Paper</a>
+            <a href="https://github.com/vefalun/NanoHTNet" target="_blank">Code</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Paper 2: HoT -->
+      <div class="paper-box">
+        <div class="paper-img-wrap">
+          <div class="paper-badge">CVPR 2024</div>
+          <img src="images/paper2.png" alt="Hourglass Tokenizer" class="paper-img">
+        </div>
+        <div class="paper-text">
+          <div class="paper-title">Hourglass Tokenizer for Efficient Transformer-Based 3D Human Pose Estimation</div>
+          <div class="paper-authors">Wenhao Li, Mengyuan Liu, Hong Liu, Pichao Wang, <span class="me">Jialun Cai</span>, Nicu Sebe</div>
+          <div class="paper-venue">IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2024</div>
+          <div class="paper-links">
+            <a href="https://arxiv.org/abs/2311.12028" target="_blank">arXiv</a>
+            <a href="https://doi.org/10.1109/CVPR52733.2024.00064" target="_blank">Paper</a>
+            <a href="https://github.com/NationalGAILab/HoT" target="_blank">Code</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Paper 3: HTNet -->
+      <div class="paper-box">
+        <div class="paper-img-wrap">
+          <div class="paper-badge">ICASSP 2023</div>
+          <img src="images/paper3.png" alt="HTNet" class="paper-img">
+        </div>
+        <div class="paper-text">
+          <div class="paper-title">HTNet: Human Topology Aware Network for 3D Human Pose Estimation</div>
+          <div class="paper-authors"><span class="me">Jialun Cai</span>, Hong Liu, Runwei Ding, Wenhao Li, Jianbing Wu, Miaoju Ban</div>
+          <div class="paper-venue">IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP), 2023</div>
+          <div class="paper-links">
+            <a href="https://arxiv.org/abs/2302.09790" target="_blank">arXiv</a>
+            <a href="https://doi.org/10.1109/ICASSP49357.2023.10095949" target="_blank">Paper</a>
+            <a href="https://github.com/vefalun/HTNet" target="_blank">Code</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Paper 4: SPSD -->
+      <div class="paper-box">
+        <div class="paper-img-wrap">
+          <div class="paper-badge">IEICE</div>
+          <img src="images/paper4.png" alt="SPSD" class="paper-img">
+        </div>
+        <div class="paper-text">
+          <div class="paper-title">SPSD: Semantics and Deep Reinforcement Learning Based Motion Planning for Supermarket Robot</div>
+          <div class="paper-authors"><span class="me">Jialun Cai</span>, Weibo Huang, Yingxuan You, Zhan Chen, Bin Ren, Hong Liu</div>
+          <div class="paper-venue">IEICE Transactions on Information and Systems</div>
+          <div class="paper-links">
+            <a href="https://doi.org/10.1587/transinf.2022DLP0057" target="_blank">Paper</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Paper 5: MISD-SLAM -->
+      <div class="paper-box">
+        <div class="paper-img-wrap">
+          <div class="paper-badge">WCM</div>
+          <img src="images/paper5.png" alt="MISD-SLAM" class="paper-img">
+        </div>
+        <div class="paper-text">
+          <div class="paper-title">MISD-SLAM: Multimodal Semantic SLAM for Dynamic Environments</div>
+          <div class="paper-authors">Yingxuan You, Peng Wei, <span class="me">Jialun Cai</span>, Weibo Huang, Risheng Kang, Hong Liu</div>
+          <div class="paper-venue">Wireless Communications and Mobile Computing</div>
+          <div class="paper-links">
+            <a href="https://doi.org/10.1155/2022/7600669" target="_blank">Paper</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Paper 6: SafeCrowdNav -->
+      <div class="paper-box">
+        <div class="paper-img-wrap">
+          <div class="paper-badge">Frontiers</div>
+          <img src="images/paper6.png" alt="SafeCrowdNav" class="paper-img">
+        </div>
+        <div class="paper-text">
+          <div class="paper-title">SafeCrowdNav: Safety Evaluation of Robot Crowd Navigation in Complex Scenes</div>
+          <div class="paper-authors">Jing Xu, Wanruo Zhang, <span class="me">Jialun Cai</span>, Hong Liu</div>
+          <div class="paper-venue">Frontiers in Neurorobotics</div>
+          <div class="paper-links">
+            <a href="https://doi.org/10.3389/fnbot.2023.1276519" target="_blank">Paper</a>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Honors and Awards -->
+    <section class="section" id="honors">
+      <h1 class="section-title" data-zh="🎖 荣誉奖励" data-en="🎖 Honors and Awards">🎖 荣誉奖励</h1>
+      <ul class="awards-list">
+        <li><span class="award-date">2022.09</span> <span data-zh="北京大学三好学生" data-en="Merit Student, Peking University">北京大学三好学生</span></li>
+        <li><span class="award-date">2020</span> <span data-zh="国家奖学金" data-en="National Scholarship, China">国家奖学金</span></li>
+        <li><span class="award-date">2019.08</span> <span data-zh="中国机器人大赛一等奖" data-en="China Robot Competition, First Prize">中国机器人大赛一等奖</span></li>
+        <li><span class="award-date">2018</span> <span data-zh="国家奖学金" data-en="National Scholarship, China">国家奖学金</span></li>
+      </ul>
+    </section>
+
+  </main>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <p>&copy; 2025 Jialun Cai. Powered by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.</p>
+</footer>
+
+<script>
+function switchLang(lang) {
+  document.querySelectorAll('.lang-btn').forEach(function(btn) {
+    btn.classList.remove('active');
+  });
+  document.querySelector('.lang-btn[onclick*="' + lang + '"]').classList.add('active');
+  document.querySelectorAll('[data-zh]').forEach(function(el) {
+    el.innerHTML = el.getAttribute('data-' + lang);
+  });
+  document.documentElement.lang = lang === 'zh' ? 'zh' : 'en';
+}
+</script>
+
+</body>
+</html>
