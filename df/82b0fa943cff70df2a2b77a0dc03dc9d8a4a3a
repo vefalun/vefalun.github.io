@@ -1,0 +1,23 @@
+robots.txt
+  s_7a9b54574c78b6::t_f5e14481abbf40 1-4
+sitemap.xml
+  s_7a9b54574c78b6::t_f5e14481abbf40 1-7
+index.html
+  s_7a9b54574c78b6::t_f5e14481abbf40 5,7-11,69-72,165-166,189,297
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "df82b0fa943cff70df2a2b77a0dc03dc9d8a4a3a",
+  "prompts": {},
+  "sessions": {
+    "s_7a9b54574c78b6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1c9dc-dc9b-7cf0-b4c0-bc007e0e1971",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "jialun cai <jialuncai@cjl-mac.local>"
+    }
+  }
+}
